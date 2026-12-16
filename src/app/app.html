@@ -1,0 +1,25 @@
+<div class="shell">
+  @if(menu()){<button class="mobile-backdrop" aria-label="Close navigation" (click)="menu.set(false)"></button>}
+  <aside class="sidebar" [class.open]="menu()">
+    <a class="brand" routerLink="/" (click)="menu.set(false)"><span class="brand-mark"><app-icon name="map"/></span><span>career<span class="brand-accent">atlas</span><small>YOUR NEXT CHAPTER</small></span></a>
+    <div class="workspace"><span class="workspace-icon">CA</span><div><strong>My workspace</strong><small>Personal tracker</small></div><span class="online-dot"></span></div>
+    <nav aria-label="Main navigation">
+      <span class="nav-caption">WORKSPACE</span>
+      @for (item of nav; track item.path) {<a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menu.set(false)"><app-icon [name]="item.icon"/><span>{{item.label}}</span>@if(item.path === '/applications'){<span class="nav-count">{{store.items().length}}</span>}</a>}
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="privacy"><span class="privacy-icon"><app-icon name="target"/></span><strong>Make your next move.</strong><p>Your tracker stays on this device. Export your progress anytime.</p><button class="text-btn" (click)="store.export()">Export workspace <app-icon name="arrow"/></button></div>
+      <button class="settings-button" (click)="settings.set(!settings()); menu.set(false)"><app-icon name="settings"/> Workspace settings</button>
+      <div class="account"><span class="avatar">M</span><div><strong>My workspace</strong><small>Local data</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" aria-label="Open navigation" (click)="menu.set(true)"><app-icon name="menu"/></button><span class="crumb">Workspace <span>/</span> Career tracker</span></div><div class="top-actions"><span class="top-date"><app-icon name="calendar"/> {{ today | date:'EEE, MMM d' }}</span><button class="btn secondary export-btn" (click)="store.export()"><app-icon name="download"/> Export</button><button class="btn primary" (click)="store.open()"><app-icon name="plus"/> <span>New application</span></button></div></header>
+    <div class="content"><router-outlet/></div>
+    <footer class="main-footer">CareerAtlas <span>·</span> Personal career workspace <span>·</span> Built with Angular</footer>
+  </main>
+</div>
+@if(store.editor(); as editor){<app-editor [item]="editor.item" [initialStatus]="editor.status"/>}
+@if(settings()){<div class="overlay" (click)="settings.set(false)"><section class="settings-dialog panel" role="dialog" aria-modal="true" aria-label="Workspace settings" (click)="$event.stopPropagation()"><header class="panel-title"><h2>Workspace settings</h2><button class="icon-btn" aria-label="Close settings" (click)="settings.set(false)">✕</button></header><p>CareerAtlas starts with fictional sample applications. Your changes are saved in this browser only. Export a CSV before clearing your data.</p><div class="settings-actions"><button class="btn secondary" (click)="store.export()">Export CSV</button><button class="btn secondary" (click)="reset()">Restore sample data</button><button class="btn danger" (click)="clear()">Clear all data</button></div></section></div>}
+@if(store.notice()){<div class="toast" role="status"><app-icon name="check"/> {{store.notice()}}</div>}
+@if(store.storageWarning()){<div class="toast warning" role="alert">Browser storage unavailable. Export before closing.</div>}

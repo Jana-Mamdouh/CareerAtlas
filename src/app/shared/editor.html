@@ -1,0 +1,19 @@
+<dialog #dialog class="editor" (cancel)="store.close()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <header class="dialog-head"><div><h2>{{item() ? 'Edit application' : 'New application'}}</h2><p>Keep the important details in one place.</p></div><button type="button" class="icon-btn" aria-label="Close dialog" (click)="store.close()">✕</button></header>
+    <div class="form-grid">
+      <label>Company <span>*</span><input formControlName="company" placeholder="e.g. Northstar Studio" maxlength="80" required></label>
+      <label>Job title <span>*</span><input formControlName="role" placeholder="e.g. Angular Developer" maxlength="100" required></label>
+      <label>Location<input formControlName="location" placeholder="City or remote"></label>
+      <label>Work mode<select formControlName="mode">@for (mode of modes; track mode) {<option>{{mode}}</option>}</select></label>
+      <label>Stage<select formControlName="status">@for (status of statuses; track status) {<option>{{status}}</option>}</select></label>
+      <label>Source<select formControlName="source">@for (source of sources; track source) {<option>{{source}}</option>}</select></label>
+      <label>Tracked date <span>*</span><input type="date" formControlName="date" required></label>
+      <label>Interview (optional)<input type="datetime-local" formControlName="interview"></label>
+      <label class="span-2">Job link<input type="url" formControlName="url" placeholder="https://...">@if(form.controls.url.touched && form.controls.url.invalid){<small class="error">Enter a valid HTTP or HTTPS link.</small>}</label>
+      <label class="span-2">Notes<textarea formControlName="notes" rows="3" placeholder="Interview prep, recruiter, next steps..."></textarea></label>
+    </div>
+    @if(form.invalid && form.touched){<p class="error" role="alert">Please check the required fields and job link.</p>}
+    <footer class="dialog-foot">@if(item()){<button type="button" class="btn danger" (click)="remove()">Delete</button>}<div class="spacer"></div><button type="button" class="btn secondary" (click)="store.close()">Cancel</button><button type="submit" class="btn primary" [disabled]="form.invalid || !form.controls.company.value.trim() || !form.controls.role.value.trim()">Save application</button></footer>
+  </form>
+</dialog>
